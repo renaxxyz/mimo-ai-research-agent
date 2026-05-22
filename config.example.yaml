@@ -1,0 +1,105 @@
+# MiMo AI Research Agent Configuration
+# Copy this file to config.yaml and update with your settings
+
+# MiMo API Configuration
+mimo:
+  api_key: "${MIMO_API_KEY}"  # Get from platform.xiaomimimo.com
+  model: "mimo-v2.5-pro"  # Options: mimo-v2.5-pro, mimo-v2.5-flash, mimo-v2.5-lite
+  base_url: "https://api.xiaomimimo.com/v1"
+  max_tokens: 4096
+  temperature: 0.7
+  timeout: 60
+
+# Research Sources
+sources:
+  arxiv:
+    enabled: true
+    max_results: 50
+    categories:
+      - cs.AI      # Artificial Intelligence
+      - cs.CL      # Computation and Language
+      - cs.CV      # Computer Vision
+      - cs.LG      # Machine Learning
+      - cs.NE      # Neural and Evolutionary Computing
+      - stat.ML    # Machine Learning (Statistics)
+    sort_by: "relevance"  # relevance, lastUpdatedDate, submittedDate
+    
+  semantic_scholar:
+    enabled: true
+    api_key: "${S2_API_KEY}"  # Optional, higher rate limits
+    max_results: 30
+    fields:
+      - title
+      - abstract
+      - authors
+      - citationCount
+      - year
+      - url
+      
+  google_scholar:
+    enabled: false  # Requires proxy, use with caution
+    max_results: 20
+    proxy: null  # e.g., "http://proxy:8080"
+
+# Analysis Settings
+analysis:
+  summarization:
+    style: "academic"  # academic, casual, technical, executive
+    max_length: 500
+    include_citations: true
+    
+  paper_analysis:
+    extract_contributions: true
+    analyze_methodology: true
+    evaluate_results: true
+    identify_limitations: true
+    suggest_improvements: true
+    
+  knowledge_graph:
+    max_nodes: 100
+    include_citations: true
+    layout: "force-directed"  # force-directed, hierarchical, circular
+    color_by: "topic"  # topic, year, citations
+    show_labels: true
+
+# Q&A Settings
+qa:
+  max_context_papers: 5
+  include_citations: true
+  confidence_threshold: 0.7
+  explain_reasoning: true
+
+# Output Settings
+output:
+  directory: "./output"
+  formats:
+    - markdown
+    - html
+    - json
+  auto_open: true  # Open generated files automatically
+  
+# Logging
+logging:
+  level: "INFO"  # DEBUG, INFO, WARNING, ERROR
+  file: "mimo_research.log"
+  console: true
+
+# Rate Limiting
+rate_limit:
+  requests_per_minute: 60
+  burst_limit: 10
+  
+# Cache
+cache:
+  enabled: true
+  directory: "./cache"
+  ttl_hours: 24
+
+# Proxy (optional)
+proxy:
+  enabled: false
+  http: null
+  https: null
+  
+# User Agent
+user_agent: "MiMo-Research-Agent/1.0 (Academic Research)"
